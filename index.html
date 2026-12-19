@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicolás Andrés Roa Cabrera — Especialista en ciberseguridad</title>
+<meta name="description" content="Portafolio de Nicolás Andrés Roa Cabrera, especialista en ciberseguridad en Coquimbo, Chile: pentesting, GRC, arquitectura de redes y sistemas multiagente.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/logo-moon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fusion-pixel-12px-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contacto">Ir al contacto</a>
+
+<div class="pre" aria-hidden="true">
+  <span class="moon pre-moon"></span>
+  <p class="pre-t" data-type>N. Roa · portafolio</p>
+</div>
+
+<canvas class="stars" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#inicio"><img src="img/logo-moon.svg" alt="" width="16" height="16">N. Roa <span class="brand-tag">portafolio</span></a>
+  <nav aria-label="Secciones">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<div class="hud" aria-hidden="true"><span class="hud-n">01</span> / 08 <span class="hud-name">Inicio</span></div>
+<button class="hint" type="button"><img src="img/chevrons.svg" alt="" width="14" height="16"><span class="hint-t">Desliza para explorar</span></button>
+
+<main class="stage">
+
+  <!-- 01 · Inicio -->
+  <section class="scene scene-hero" id="inicio" data-name="Inicio" data-hint="Desliza para explorar" data-stars="0" aria-labelledby="t-inicio">
+    <canvas class="fx hero-art" aria-hidden="true"></canvas>
+    <div class="hero-top">
+      <h1 id="t-inicio" class="px" data-type>Nicolás Andrés<br>Roa Cabrera</h1>
+      <p class="px-sub" data-type data-type-delay="500">Especialista en ciberseguridad · Coquimbo, Chile</p>
+    </div>
+    <div class="hero-left">
+      <p class="px-small" data-type data-type-delay="900">Disponible</p>
+      <p class="muted st">Remoto, híbrido y viajes.</p>
+    </div>
+    <p class="hero-right px" data-type="rtl" data-type-delay="300">Seguridad ofensiva,<br>gobernanza y redes</p>
+  </section>
+
+  <!-- 02 · Perfil -->
+  <section class="scene" id="perfil" data-name="Perfil" data-hint="Sigue explorando" data-stars="1" aria-labelledby="t-perfil">
+    <div class="moon-wrap" aria-hidden="true">
+      <div class="moon moon-side"></div>
+      <svg class="orbit-text" viewBox="0 0 200 200">
+        <defs><path id="circ" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs>
+        <text><textPath href="#circ">ofensiva · gobernanza · redes · automatización · ofensiva · gobernanza · redes · automatización ·</textPath></text>
+      </svg>
+    </div>
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow st">02 · Perfil</p>
+        <h2 id="t-perfil" class="px" data-type>Ataco para medir.<br>Gobierno para sostener.</h2>
+        <p class="lead st">Combino pruebas de intrusión y simulación de ataques con gestión de riesgo, cumplimiento y diseño de redes segmentadas. Construyo además mis propias herramientas: entornos de agentes de IA con controles verificables de extremo a extremo.</p>
+      </div>
+      <ul class="pillars">
+        <li class="st"><span class="px-small">Ofensiva</span>Pentesting y simulación de ataques (BAS) con re-medición antes del informe.</li>
+        <li class="st"><span class="px-small">Gobernanza</span>GRC: riesgos, políticas, capacitación y control de acceso a la información.</li>
+        <li class="st"><span class="px-small">Infraestructura</span>Redes Ubiquiti, VLAN, correo (SPF/DKIM/DMARC) y contenedores.</li>
+        <li class="st"><span class="px-small">Automatización</span>Sistemas multiagente con atestaciones firmadas y sandbox.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 · Proyectos propios -->
+  <section class="scene" id="proyectos" data-name="Proyectos" data-hint="Conoce el trabajo para clientes" data-stars=".6" aria-labelledby="t-proyectos">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <p class="eyebrow st">03 · Proyectos propios</p>
+          <h2 id="t-proyectos" class="px" data-type>Lo que construyo</h2>
+        </div>
+        <div class="tabs st" role="group" aria-label="Filtrar proyectos">
+          <button type="button" data-f="*" aria-pressed="true">Todos</button>
+          <button type="button" data-f="plat" aria-pressed="false">Plataformas</button>
+          <button type="button" data-f="oss" aria-pressed="false">Código abierto</button>
+          <button type="button" data-f="web" aria-pressed="false">Web</button>
+        </div>
+      </div>
+      <div class="grid projects">
+        <article class="card card-wide st" data-tag="plat">
+          <p class="meta">Desde jul 2026 · +1.300 commits</p>
+          <h3>Entorno multiagente propio (Hermes)</h3>
+          <p>Claude Code, Codex y Hermes sobre memoria compartida en tres niveles y una biblioteca de 271 skills y 75 agentes con auditoría de terceros y licencias. Promoción por etapas <code>function → dev → testing → main</code> con shellcheck, escaneo de secretos y PII, 38 suites de tests y revisión por un segundo modelo; atestaciones firmadas con cosign y sandbox bwrap.</p>
+        </article>
+        <article class="card st" data-tag="plat">
+          <p class="meta">Desde ago 2026</p>
+          <h3>segundo-cerebro</h3>
+          <p>Memoria consultable en SQLite: búsqueda literal y semántica con modelos locales, grafo, separación por cliente, log append-only y dashboard web.</p>
+        </article>
+        <article class="card st" data-tag="oss">
+          <p class="meta">Jul 2026 · MIT · público</p>
+          <h3><a href="https://github.com/NaikoReQlo/claude-prompt-engineer" rel="noopener">claude-prompt-engineer ↗</a></h3>
+          <p>Skill open source. Evaluación propia de pocos casos: <strong>14/14</strong> con la skill frente a 5/14 sin ella.</p>
+        </article>
+        <article class="card st" data-tag="oss">
+          <p class="meta">Jul 2026 · público · ya no en uso</p>
+          <h3><a href="https://github.com/NaikoReQlo/claude-guard-zone" rel="noopener">claude-guard-zone ↗</a></h3>
+          <p>Zonas de confianza y escritura restringida para Claude Code en Windows.</p>
+        </article>
+        <article class="card st" data-tag="plat">
+          <p class="meta">Demo</p>
+          <h3>Gestión para restaurantes</h3>
+          <p>Backend propio sin dependencias: carta, QR por mesa, reservas, comandas y dashboard en tiempo real.</p>
+        </article>
+        <article class="card st" data-tag="plat">
+          <p class="meta">Herramienta</p>
+          <h3>Generador de servidores MCP</h3>
+          <p>Produce servidores MCP empaquetados en Docker a partir de requisitos.</p>
+        </article>
+        <article class="card st" data-tag="web">
+          <p class="meta">Web</p>
+          <h3>Sitios corporativos</h3>
+          <p>Sitios de MNJ Digital Partners y de Shattered Producciones, construidos por mí.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Trabajo para clientes -->
+  <section class="scene" id="clientes" data-name="Clientes" data-hint="Ver la trayectoria" data-stars=".3" aria-labelledby="t-clientes">
+    <div class="dither-field" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow st">04 · Trabajo para clientes</p>
+      <h2 id="t-clientes" class="px" data-type>Evidencia antes<br>que informe</h2>
+      <div class="grid grid-2">
+        <article class="card st">
+          <p class="meta">Pentesting y simulación de ataques</p>
+          <h3>Ofensiva autorizada</h3>
+          <ul class="ticks">
+            <li>Reconocimiento sin credenciales.</li>
+            <li>Análisis de SPF y DMARC.</li>
+            <li>Descubrimiento del servidor de origen detrás de un WAF vía registros MX.</li>
+            <li>Pruebas de segmentación VLAN (IPv6, mDNS).</li>
+            <li>Re-medición de cada hallazgo antes del informe.</li>
+          </ul>
+        </article>
+        <article class="card st">
+          <p class="meta">MNJ Digital Partners · cliente PyME · desde ago 2026</p>
+          <h3>Correo y credenciales</h3>
+          <ul class="ticks">
+            <li>Supervisión de correo: spam y SPF/DKIM/DMARC.</li>
+            <li>Recolector de informes DMARC en Python, de solo lectura.</li>
+            <li>Diseño de un gestor de contraseñas administrado con Vaultwarden (propuesta, no desplegado).</li>
+          </ul>
+          <p class="note">MNJ es una consultora de ciberseguridad, marketing digital, redes sociales, agentes de IA y software a medida.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · Experiencia -->
+  <section class="scene" id="experiencia" data-name="Experiencia" data-hint="Ver cifras" data-stars="0" aria-labelledby="t-experiencia">
+    <canvas class="fx tunnel" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="eyebrow st">05 · Redes y gobernanza</p>
+      <h2 id="t-experiencia" class="px" data-type>Trayectoria</h2>
+      <ol class="timeline">
+        <li class="st">
+          <p class="meta">Oct 2025 – ago 2026</p>
+          <h3>Encargado de GRC en Ciberseguridad</h3>
+          <p class="org">Andes Ingeniería</p>
+          <p>Gobernanza, Riesgo y Cumplimiento: gestión de riesgos, capacitaciones y control de políticas y de acceso a la información.</p>
+        </li>
+        <li class="st">
+          <p class="meta">Sep 2025 – jun 2026</p>
+          <h3>Encargado de Arquitectura de Redes</h3>
+          <p class="org">Parapente Audiovisual</p>
+          <p>Equipos Ubiquiti y VLAN separadas para Dante, cámaras robóticas y comunicaciones.</p>
+        </li>
+      </ol>
+      <ul class="mapa" aria-label="Método">
+        <li class="st"><span>Riesgo identificado</span><span class="arrow" aria-hidden="true">→</span><span>Política y control de acceso</span></li>
+        <li class="st"><span>Red compartida</span><span class="arrow" aria-hidden="true">→</span><span>VLAN separadas por función</span></li>
+        <li class="st"><span>Hallazgo</span><span class="arrow" aria-hidden="true">→</span><span>Re-medición antes del informe</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06 · Cifras -->
+  <section class="scene" id="cifras" data-name="Cifras" data-hint="Cómo trabajar conmigo" data-stars=".4" aria-labelledby="t-cifras">
+    <canvas class="fx rain" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="head-row">
+        <p class="eyebrow st">06 · En cifras</p>
+        <div class="carousel st">
+          <button type="button" class="car-prev" aria-label="Conjunto anterior">‹</button>
+          <h2 id="t-cifras" class="car-t" aria-live="polite">Entorno multiagente</h2>
+          <button type="button" class="car-next" aria-label="Conjunto siguiente">›</button>
+        </div>
+        <canvas class="lock" width="66" height="78" aria-hidden="true"></canvas>
+      </div>
+      <dl class="stats" data-set="Entorno multiagente">
+        <div class="st"><dt>commits en el entorno multiagente</dt><dd class="px" data-count="1300" data-suffix="+">1.300+</dd></div>
+        <div class="st"><dt>skills auditadas en la biblioteca</dt><dd class="px" data-count="271">271</dd></div>
+        <div class="st"><dt>agentes con licencia revisada</dt><dd class="px" data-count="75">75</dd></div>
+        <div class="st"><dt>suites de tests por promoción</dt><dd class="px" data-count="38">38</dd></div>
+        <div class="st"><dt>etapas de promoción con controles</dt><dd class="px" data-count="4">4</dd></div>
+        <div class="st"><dt>niveles de memoria compartida</dt><dd class="px" data-count="3">3</dd></div>
+      </dl>
+      <dl class="stats" data-set="Proyectos y trayectoria" hidden>
+        <div class="st"><dt>casos aprobados con claude-prompt-engineer</dt><dd class="px" data-count="14" data-suffix="/14">14/14</dd></div>
+        <div class="st"><dt>casos aprobados sin la skill</dt><dd class="px" data-count="5" data-suffix="/14">5/14</dd></div>
+        <div class="st"><dt>proyectos propios</dt><dd class="px" data-count="7">7</dd></div>
+        <div class="st"><dt>repositorios públicos</dt><dd class="px" data-count="2">2</dd></div>
+        <div class="st"><dt>agentes coordinados: Claude Code, Codex y Hermes</dt><dd class="px" data-count="3">3</dd></div>
+        <div class="st"><dt>roles de redes y gobernanza</dt><dd class="px" data-count="2">2</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 07 · Proceso -->
+  <section class="scene" id="proceso" data-name="Proceso" data-hint="Escríbeme" data-stars=".7" aria-labelledby="t-proceso">
+    <div class="wrap">
+      <p class="eyebrow st">07 · Cómo trabajar conmigo</p>
+      <h2 id="t-proceso" class="px" data-type>Cuatro paradas</h2>
+      <div class="orbit">
+        <svg class="orbit-path" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse cx="500" cy="210" rx="440" ry="170" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 7" vector-effect="non-scaling-stroke"/>
+          <g class="ray" data-ray="1"><line class="ray-glow" x1="500" y1="210" x2="540" y2="360" pathLength="1"/><line class="ray-line" x1="500" y1="210" x2="540" y2="360" pathLength="1"/><line class="ray-dash" x1="500" y1="210" x2="540" y2="360"/></g>
+          <g class="ray" data-ray="2"><line class="ray-glow" x1="500" y1="210" x2="140" y2="250" pathLength="1"/><line class="ray-line" x1="500" y1="210" x2="140" y2="250" pathLength="1"/><line class="ray-dash" x1="500" y1="210" x2="140" y2="250"/></g>
+          <g class="ray" data-ray="3"><line class="ray-glow" x1="500" y1="210" x2="460" y2="60" pathLength="1"/><line class="ray-line" x1="500" y1="210" x2="460" y2="60" pathLength="1"/><line class="ray-dash" x1="500" y1="210" x2="460" y2="60"/></g>
+          <g class="ray" data-ray="4"><line class="ray-glow" x1="500" y1="210" x2="790" y2="70" pathLength="1"/><line class="ray-line" x1="500" y1="210" x2="790" y2="70" pathLength="1"/><line class="ray-dash" x1="500" y1="210" x2="790" y2="70"/></g>
+        </svg>
+        <span class="core" aria-hidden="true"></span>
+        <ol class="stops">
+          <li class="stop s1 st" tabindex="0" data-stop="1"><span class="badge">1</span><span class="moon moon-xs" aria-hidden="true"><img src="img/icon-mail.svg" alt="" width="18" height="14"></span><strong>Escríbeme</strong>Indica el rol, la modalidad y el plazo.</li>
+          <li class="stop s2 st" tabindex="0" data-stop="2"><span class="badge">2</span><span class="moon moon-xs" aria-hidden="true"><img src="img/icon-chat.svg" alt="" width="18" height="14"></span><strong>Conversación</strong>Respondo y coordinamos una llamada.</li>
+          <li class="stop s3 st" tabindex="0" data-stop="3"><span class="badge">3</span><span class="moon moon-xs" aria-hidden="true"><img src="img/icon-term.svg" alt="" width="18" height="14"></span><strong>Revisión técnica</strong>Del entorno, el alcance o los casos.</li>
+          <li class="stop s4 st" tabindex="0" data-stop="4"><span class="badge">4</span><span class="moon moon-xs" aria-hidden="true"><img src="img/icon-check.svg" alt="" width="18" height="14"></span><strong>Acuerdo</strong>Remoto, híbrido o con viajes.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · Contacto -->
+  <section class="scene scene-end" id="contacto" data-name="Contacto" data-hint="Volver al inicio" data-stars="0" aria-labelledby="t-contacto">
+    <canvas class="fx smoke" aria-hidden="true"></canvas>
+    <div class="wrap end">
+      <p class="eyebrow st">08 · Contacto</p>
+      <h2 id="t-contacto" class="px px-xl" data-type>Conversemos.</h2>
+      <p class="lead st">Disponible para roles de ciberseguridad y TI en modalidad remota, híbrida o con viajes, desde Coquimbo, Chile.</p>
+      <div class="ctas st">
+        <a class="btn btn-solid" href="mailto:nicolasandresroa@protonmail.com">Escríbeme ›</a>
+        <a class="btn" href="https://github.com/NaikoReQlo" rel="noopener">GitHub ↗</a>
+      </div>
+      <p class="mail st">nicolasandresroa@protonmail.com</p>
+    </div>
+    <footer class="foot">
+      <div class="foot-brand">
+        <p class="brand"><img src="img/logo-moon.svg" alt="" width="16" height="16">N. Roa</p>
+        <p>© 2026 Nicolás Andrés Roa Cabrera</p>
+        <p>Tipografía Fusion Pixel, <a href="fonts/OFL.txt">SIL OFL 1.1</a></p>
+      </div>
+      <div class="foot-cols">
+        <div><p class="foot-h">Contacto</p><a href="mailto:nicolasandresroa@protonmail.com">Correo</a><a href="https://github.com/NaikoReQlo" rel="noopener">GitHub</a></div>
+        <div><p class="foot-h">Código abierto</p><a href="https://github.com/NaikoReQlo/claude-prompt-engineer" rel="noopener">claude-prompt-engineer</a><a href="https://github.com/NaikoReQlo/claude-guard-zone" rel="noopener">claude-guard-zone</a></div>
+        <div><p class="foot-h">Base</p><p>Coquimbo, Chile</p><p>Remoto · híbrido · viajes</p></div>
+      </div>
+    </footer>
+  </section>
+
+</main>
+</body>
+</html>

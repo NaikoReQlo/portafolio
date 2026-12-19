@@ -1,0 +1,290 @@
+/* Lenguaje visual (ingeniería inversa de careers.kimi.ai, sin sus recursos):
+   negro absoluto, monocromo, tipografía pixel monoespaciada para todo lo que no
+   es lectura larga, ilustraciones con trama ordenada (dither) generadas por
+   código, cursor pixel propio y escenas a pantalla completa. */
+@font-face {
+  font-family: "Fusion Pixel";
+  src: url("fonts/fusion-pixel-12px-mono-latin.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --bg: #000;
+  --ink: #f2f2f2;
+  --ink-2: #c8c8c8;
+  --muted: #8c8c8c;
+  --line: rgba(255, 255, 255, .14);
+  --panel: rgba(255, 255, 255, .035);
+  --px: "Fusion Pixel", ui-monospace, "DejaVu Sans Mono", monospace;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --pad: clamp(20px, 4vw, 56px);
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px;
+  --out: cubic-bezier(0, 0, .2, 1);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+h1, h2, h3, p { margin: 0; }
+code { font-family: var(--px); font-size: 12px; color: var(--ink); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 60; background: var(--ink); color: #000; padding: 8px 12px; font-family: var(--px); }
+.skip:focus { left: 8px; }
+
+/* Cursor pixel propio (solo con puntero fino). */
+@media (pointer: fine) {
+  html { cursor: url("img/cursor-arrow.svg") 0 0, auto; }
+  a, button, .stop { cursor: url("img/cursor-hand.svg") 9 0, pointer; }
+}
+
+/* ---------- Tipografía pixel: tamaños múltiplos de su rejilla de 12 px ---------- */
+.px, .px-sub, .px-small, .eyebrow, .meta, .brand, .nav nav a, .hud, .hint, .btn, .tabs button, .carousel,
+.card h3, .timeline h3, .timeline .org, .stop strong, .badge, .stats dd, .foot, .mapa, .mail, .pre-t {
+  font-family: var(--px); -webkit-font-smoothing: none; font-weight: 400;
+}
+.px { line-height: 1.15; letter-spacing: 0; }
+h1.px { font-size: 48px; }
+h2.px { font-size: 36px; margin: var(--s1) 0 var(--s3); }
+.px-xl { font-size: 72px !important; }
+.px-sub { color: var(--ink-2); margin-top: var(--s2); font-size: 24px; }
+.px-small { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.lead { color: var(--ink-2); font-size: clamp(16px, 1.3vw, 19px); max-width: 60ch; }
+.muted, .meta, .note, .org { color: var(--muted); }
+.meta { font-size: 12px; margin-bottom: var(--s1); }
+.note { font-size: 13px; margin-top: var(--s2); }
+
+/* ---------- Tipeo y entradas escalonadas (solo con .motion) ---------- */
+.motion .ch { opacity: 0; }
+.motion .in .ch, .motion .pre.in .ch { animation: ch-in 1ms linear forwards; animation-delay: calc(var(--i) * 28ms + var(--d, 0ms)); }
+@keyframes ch-in { to { opacity: 1; } }
+.motion .st { opacity: 0; transform: translateY(14px); transition: opacity .3s var(--out), transform .3s var(--out); }
+.motion .in .st { opacity: 1; transform: none; transition-delay: calc(var(--k) * 60ms + 250ms); }
+.motion .stats.swap .st { animation: st-in .3s var(--out) both; animation-delay: calc((var(--k) - 2) * 60ms); }
+@keyframes st-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Preloader ---------- */
+.pre { position: fixed; inset: 0; z-index: 50; background: #000; display: grid; place-items: center; align-content: center; gap: var(--s3); transition: opacity .6s var(--out); }
+.pre.out { opacity: 0; }
+.pre-moon { position: relative; width: 64px; height: 64px; opacity: .35; }
+.pre-t { font-size: 24px; color: var(--ink-2); }
+
+/* ---------- Navegación, HUD y aviso ---------- */
+.nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--pad); background: linear-gradient(#000 30%, transparent); }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 12px; text-decoration: none; }
+.brand img { image-rendering: pixelated; }
+.brand-tag { color: var(--muted); }
+.nav nav { display: flex; gap: clamp(16px, 3vw, 44px); }
+.nav nav a { font-size: 12px; text-decoration: none; color: var(--ink-2); display: inline-flex; overflow: hidden; height: 1.5em; line-height: 1.5em; }
+.roll { display: inline-flex; }
+.l { display: inline-block; text-shadow: 0 1.5em currentColor; transition: transform .25s var(--out); transition-delay: calc(var(--i) * 18ms); }
+.nav nav a:hover .l, .nav nav a:focus-visible .l { transform: translateY(-1.5em); }
+.nav nav a:hover { color: var(--ink); }
+.hud, .hint { display: none; }
+
+/* ---------- Escenas (modo documento: base) ---------- */
+.stars { display: none; }
+.scene { position: relative; min-height: 100vh; padding: 120px var(--pad) var(--s5); display: flex; align-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+.wrap { position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto; }
+.two { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--s5); align-items: end; }
+.head-row { display: flex; justify-content: space-between; align-items: end; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s3); }
+.head-row h2.px { margin-bottom: 0; }
+.fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; image-rendering: pixelated; }
+
+/* ---------- Modo escenario (lo activa app.js) ---------- */
+.staged, .staged body { overflow: hidden; height: 100%; }
+.staged .stage { height: 100vh; }
+.staged .scene { position: fixed; inset: 0; min-height: 0; height: 100vh; border: 0; will-change: opacity, filter, transform; }
+.staged .scene-hero { transform-origin: 50% 52%; }
+.staged .stars { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; image-rendering: pixelated; }
+.staged .hud { display: block; position: fixed; right: var(--pad); bottom: 22px; z-index: 20; font-size: 12px; color: var(--muted); }
+.hud-n { color: var(--ink); }
+.hud-name { margin-left: 10px; text-transform: uppercase; letter-spacing: .12em; }
+.staged .hint { display: flex; flex-direction: column; align-items: center; gap: 6px; position: fixed; left: 50%; bottom: 18px; translate: -50% 0; z-index: 20; background: none; border: 0; color: var(--muted); font-size: 12px; padding: 6px 10px; }
+.hint img { image-rendering: pixelated; animation: bob 1.6s steps(4) infinite; }
+.hint.up img { rotate: 0deg; }
+.hint:not(.up) img { rotate: 180deg; }
+.hint:hover { color: var(--ink); }
+.hint-t { display: inline-block; white-space: nowrap; overflow: hidden; }
+.motion .hint-t.typing { animation: typing .6s steps(var(--n)) both; }
+@keyframes typing { from { width: 0; } to { width: calc(var(--n) * 1ch); } }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+
+/* ---------- Lunas y trama (CSS) ---------- */
+.moon { position: absolute; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 34%, rgba(0,0,0,.45) 0 7%, transparent 8%),
+    radial-gradient(circle at 62% 58%, rgba(0,0,0,.4) 0 10%, transparent 11%),
+    radial-gradient(circle at 48% 22%, rgba(0,0,0,.3) 0 5%, transparent 6%),
+    radial-gradient(circle at 36% 36%, #fafafa, #a9a9a9 45%, #3a3a3a 78%, #111);
+  box-shadow: 0 0 60px rgba(255, 255, 255, .12); }
+.moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: linear-gradient(90deg, rgba(0,0,0,.5) 1px, transparent 1px) 0 0 / 4px 4px,
+              linear-gradient(rgba(0,0,0,.5) 1px, transparent 1px) 0 0 / 4px 4px; }
+.dither-field { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.22) 1px, transparent 1.5px) 0 0 / 9px 9px;
+  -webkit-mask: radial-gradient(ellipse at 85% 20%, #000, transparent 55%);
+          mask: radial-gradient(ellipse at 85% 20%, #000, transparent 55%); }
+
+/* ---------- 01 Inicio ---------- */
+.scene-hero { display: block; }
+.hero-top { position: absolute; z-index: 2; left: var(--pad); top: 18vh; }
+.hero-left { position: absolute; z-index: 2; left: var(--pad); bottom: 14vh; }
+.hero-right { position: absolute; z-index: 2; right: var(--pad); bottom: 14vh; text-align: right; font-size: 48px !important; }
+.hero-top, .hero-left, .hero-right { text-shadow: 0 0 4px #000, 0 0 10px #000, 0 0 22px #000, 0 0 36px #000; }
+
+/* ---------- 02 Perfil: luna con texto en órbita y paneo ---------- */
+#perfil::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 40% 25% at 78% 22%, rgba(255,255,255,.07), transparent 70%); }
+.moon-wrap { position: absolute; right: -14vw; top: 4vh; width: clamp(300px, 38vw, 560px); aspect-ratio: 1; z-index: 1; }
+.moon-side { inset: 12%; opacity: .32; }
+.orbit-text { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--px); font-size: 7px; fill: var(--muted); letter-spacing: .5px; }
+.motion .orbit-text { animation: spin 60s linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
+.motion #perfil .moon-wrap { transform: translate(-28vw, 18vh) scale(.35); transition: transform 1.6s cubic-bezier(.2, .7, .1, 1); }
+.motion #perfil.in .moon-wrap { transform: none; }
+
+/* ---------- Pilares, tarjetas, filtros ---------- */
+.pillars { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pillars li { padding: var(--s2) 0; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 15px; display: grid; grid-template-columns: 150px 1fr; gap: var(--s2); }
+
+.tabs { display: flex; border: 1px solid var(--line); }
+.tabs button { background: none; border: 0; border-right: 1px solid var(--line); color: var(--muted); font-size: 12px; padding: 8px 14px; }
+.tabs button:last-child { border-right: 0; }
+.tabs button:first-child::before { content: "« "; }
+.tabs button:last-child::after { content: " »"; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: #000; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: var(--s3); backdrop-filter: blur(2px); }
+.card-wide { grid-column: span 2; }
+.card h3 { font-size: 12px; text-transform: none; margin-bottom: var(--s1); color: var(--ink); }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.card p:not(.meta):not(.note) { color: var(--ink-2); font-size: 14.5px; }
+.card strong { color: var(--ink); }
+.ticks { margin: var(--s1) 0 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 14.5px; }
+.ticks li { padding: 7px 0 7px 22px; position: relative; border-top: 1px dashed var(--line); }
+.ticks li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 6px; height: 6px; background: var(--ink); }
+.staged #proyectos .projects { grid-template-columns: repeat(4, 1fr); }
+.staged #proyectos .card { padding: 20px; }
+
+/* ---------- 05 Trayectoria: túnel + mapa de método ---------- */
+.tunnel { opacity: .6; -webkit-mask: radial-gradient(ellipse at center, transparent 0 22%, #000 70%); mask: radial-gradient(ellipse at center, transparent 0 22%, #000 70%); }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s4); border-top: 1px solid var(--line); }
+.timeline li { padding: var(--s3) var(--s3) var(--s3) 0; position: relative; max-width: 52ch; background: linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.35)); }
+.timeline li::before { content: ""; position: absolute; top: -4px; left: 0; width: 8px; height: 8px; background: var(--ink); box-shadow: 0 0 12px #fff; }
+.timeline h3 { font-size: 24px; line-height: 1.2; }
+.timeline .org { font-size: 12px; margin: 6px 0 var(--s2); }
+.timeline p:last-child { color: var(--ink-2); }
+.mapa { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; gap: 10px; font-size: 12px; max-width: 640px; }
+.mapa li { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s2); align-items: center; color: var(--muted); }
+.mapa li span:last-child { color: var(--ink); }
+.mapa .arrow { color: var(--ink); }
+.motion .in .mapa .arrow { animation: nudge 1.8s steps(3) infinite; }
+@keyframes nudge { 50% { transform: translateX(4px); } }
+
+/* ---------- 06 Cifras ---------- */
+.carousel { display: flex; align-items: center; gap: var(--s2); }
+.carousel button { background: none; border: 1px solid var(--line); color: var(--ink); font: 12px var(--px); width: 32px; height: 32px; }
+.carousel button:hover { background: var(--ink); color: #000; }
+.car-t { font-size: 12px; font-weight: 400; min-width: 24ch; text-align: center; }
+.lock { width: 66px; height: 78px; image-rendering: pixelated; }
+.stats { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); background: rgba(0,0,0,.4); }
+.stats div { padding: var(--s4) var(--s3); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column-reverse; gap: var(--s1); }
+.stats dd { margin: 0; font-size: 72px; line-height: 1; font-variant-numeric: tabular-nums; }
+.stats dt { color: var(--muted); font-size: 14px; max-width: 30ch; }
+
+/* ---------- 07 Proceso orbital con rayos ---------- */
+.orbit { position: relative; height: min(52vh, 440px); margin-top: var(--s3); color: rgba(255, 255, 255, .45); }
+.orbit-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.core { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; translate: -50% -50%; background: var(--ink); box-shadow: 0 0 16px #fff; }
+.ray { display: none; }
+.ray line { vector-effect: non-scaling-stroke; fill: none; }
+.ray-glow { stroke: #fff; stroke-width: 6; opacity: 0; filter: blur(3px); }
+.ray-line { stroke: #fff; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ray-dash { stroke: #fff; stroke-width: 1; stroke-dasharray: 3 5; opacity: 0; }
+.orbit[data-on="1"] [data-ray="1"], .orbit[data-on="2"] [data-ray="2"], .orbit[data-on="3"] [data-ray="3"], .orbit[data-on="4"] [data-ray="4"] { display: inline; }
+.ray-line { animation: ray-reveal .45s var(--out) forwards; }
+.ray-glow { animation: ray-glow .9s var(--out) forwards; }
+.ray-dash { animation: ray-fade .3s .45s var(--out) forwards; }
+@keyframes ray-reveal { to { stroke-dashoffset: 0; } }
+@keyframes ray-glow { 0% { opacity: 0; } 45% { opacity: .95; } 100% { opacity: .42; } }
+@keyframes ray-fade { to { opacity: 1; } }
+.stops { list-style: none; margin: 0; padding: 0; }
+/* El ancla es el centro de la luna (6 px de padding + 26 px de radio), no el centro del bloque: ahí termina el rayo. */
+.stop { position: absolute; width: 200px; text-align: center; color: var(--ink-2); font-size: 14px; translate: -50% -32px; padding: 6px; border-radius: 8px; }
+.stop strong { color: var(--ink); display: block; font-size: 12px; margin-bottom: 4px; }
+.stop:hover strong, .stop:focus-visible strong { text-decoration: underline; text-underline-offset: 4px; }
+.moon-xs { position: relative; display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 10px; transition: transform .3s var(--out); }
+.moon-xs img { position: relative; z-index: 1; background: #000; padding: 3px; border-radius: 3px; image-rendering: pixelated; box-sizing: content-box; }
+.stop:hover .moon-xs, .stop:focus-visible .moon-xs { transform: scale(1.12); }
+.badge { position: absolute; left: calc(50% + 14px); top: -4px; z-index: 2; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #000; font-size: 12px; line-height: 30px; text-align: center; }
+/* Orden de lectura: 1 abajo-centro, 2 izquierda, 3 y 4 arriba. Coincide con los extremos de los rayos. */
+.s1 { left: 54%; top: 85.7%; }
+.s2 { left: 14%; top: 59.5%; }
+.s3 { left: 46%; top: 14.3%; }
+.s4 { left: 79%; top: 16.7%; }
+
+/* ---------- 08 Contacto: humo, CTA pequeño y pie ---------- */
+.smoke { opacity: .9; }
+/* Velo sobre el humo: claro el centro (titular) y el borde inferior (pie). */
+.scene-end::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 40% 32% at 50% 50%, rgba(0,0,0,.75), transparent 100%), linear-gradient(transparent 62%, #000 86%); }
+.scene-end { flex-direction: column; justify-content: center; }
+.end { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.end .lead { margin: 0 auto var(--s4); }
+.ctas { display: flex; flex-wrap: wrap; gap: var(--s2); justify-content: center; }
+.btn { font-size: 12px; text-decoration: none; padding: 10px 18px; border: 1px solid var(--ink); border-radius: 6px; transition: background .2s, color .2s; }
+.btn:hover { background: rgba(255, 255, 255, .12); }
+.btn-solid { background: var(--ink); color: #000; }
+.btn-solid:hover { background: #fff; color: #000; }
+.mail { margin-top: var(--s3); font-size: 12px; color: var(--muted); user-select: all; }
+.foot { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: 70px; display: flex; justify-content: space-between; gap: var(--s4); font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: var(--s3); }
+.foot a { color: var(--ink-2); text-decoration: none; display: block; }
+.foot a:hover { color: var(--ink); text-decoration: underline; }
+.foot p { margin-bottom: 4px; }
+.foot .brand { color: var(--ink); margin-bottom: var(--s1); }
+.foot-cols { display: flex; gap: var(--s5); }
+.foot-h { color: var(--ink); margin-bottom: var(--s1) !important; }
+
+/* ---------- Responsivo (modo documento) ---------- */
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .foot-cols { gap: var(--s4); }
+}
+@media (max-width: 760px) {
+  .nav nav a:not(:last-child) { display: none; }
+  .two, .grid, .grid-2, .timeline, .stats { grid-template-columns: 1fr; }
+  .card-wide { grid-column: auto; }
+  h1.px { font-size: 36px; }
+  h2.px, .hero-right { font-size: 24px !important; }
+  .px-xl { font-size: 48px !important; }
+  .px-sub { font-size: 12px; }
+  .stats dd { font-size: 48px; }
+  .pillars li { grid-template-columns: 1fr; gap: 4px; }
+  .hero-right { left: var(--pad); text-align: left; bottom: 24vh; }
+  .hero-left { bottom: 12vh; }
+  .moon-wrap { opacity: .5; }
+  .head-row { align-items: start; }
+  .tabs { flex-wrap: wrap; }
+  .orbit { height: auto; }
+  .orbit-path, .core { display: none; }
+  .stop { position: relative; left: auto; top: auto; translate: none; width: auto; margin: 0 0 var(--s3); text-align: left; padding-left: 44px; }
+  .stop .moon-xs { display: none; }
+  .badge { left: 0; top: 4px; }
+  .mapa li { grid-template-columns: 1fr; gap: 2px; }
+  .mapa .arrow { rotate: 90deg; justify-self: start; }
+  .scene-end { padding-bottom: 260px; }
+  .foot { flex-direction: column; bottom: 24px; }
+  .foot-cols { flex-wrap: wrap; gap: var(--s3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print { .motion .st, .motion .ch { opacity: 1 !important; transform: none !important; } }
